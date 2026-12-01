@@ -1,52 +1,150 @@
 import csv
 import os
 
-# Crear carpeta de salida
+# =====================================================
+# CONFIGURACIÓN
+# =====================================================
+
 os.makedirs("publicaciones", exist_ok=True)
 
-contador = 0
+COLUMNAS_REQUERIDAS = [
+    "categoria",
+    "actividad",
+    "edad",
+    "enfoque",
+    "razon_practica",
+    "valor_cultural",
+    "mensaje_base",
+    "cta"
+]
 
-with open("ideas/ideas.csv", encoding="utf-8") as f:
+ENFOQUES_VALIDOS = [
+    "musical",
+    "artistico",
+    "cientifico",
+    "educativo"
+]
 
-    lector = csv.DictReader(f)
+# =====================================================
+# CARGA CSV
+# =====================================================
+
+with open(
+    "ideas/ideas.csv",
+    encoding="utf-8"
+) as archivo_csv:
+
+    lector = csv.DictReader(archivo_csv)
+
+    columnas_csv = lector.fieldnames or []
+
+    faltantes = [
+        columna
+        for columna in COLUMNAS_REQUERIDAS
+        if columna not in columnas_csv
+    ]
+
+    if faltantes:
+
+        print("")
+        print("ERROR DE ESTRUCTURA CSV")
+        print("Faltan columnas obligatorias:")
+        print("")
+
+        for columna in faltantes:
+            print(f"- {columna}")
+
+        raise SystemExit(1)
+
+    contador = 0
+
+    # =================================================
+    # GENERACIÓN DE CONTENIDOS
+    # =================================================
 
     for fila in lector:
 
-        actividad = fila["actividad"]
+        actividad = fila["actividad"].strip()
+        enfoque = fila["enfoque"].strip().lower()
 
-        enfoque = fila["enfoque"]
+        if enfoque not in ENFOQUES_VALIDOS:
 
-        # Texto introductorio según el enfoque
+            print("")
+            print("ERROR DE VALIDACIÓN")
+            print("")
+            print(
+                f"Actividad: {actividad}"
+            )
+            print(
+                f"Enfoque no válido: {enfoque}"
+            )
+            print("")
+            print(
+                "Valores permitidos:"
+            )
+
+            for valor in ENFOQUES_VALIDOS:
+                print(f"- {valor}")
+
+            raise SystemExit(1)
+
+        # =============================================
+        # INTRODUCCIÓN SEGÚN ENFOQUE
+        # =============================================
 
         if enfoque == "musical":
+
             introduccion = (
-                "Cada vez menos niños tienen contacto con instrumentos musicales."
+                "Cada vez menos niños tienen contacto "
+                "con instrumentos musicales."
             )
 
         elif enfoque == "artistico":
+
             introduccion = (
-                "Las actividades artísticas siguen siendo una parte importante de nuestra cultura."
+                "Las actividades artísticas siguen "
+                "siendo una parte importante de "
+                "nuestra cultura."
             )
 
         elif enfoque == "cientifico":
+
             introduccion = (
-                "La curiosidad científica ayuda a comprender mejor el mundo que nos rodea."
+                "La curiosidad científica ayuda a "
+                "comprender mejor el mundo que "
+                "nos rodea."
             )
 
         elif enfoque == "educativo":
+
             introduccion = (
-                "Aprender con seguridad y buenos hábitos sigue siendo fundamental durante la etapa escolar."
+                "Aprender con seguridad y buenos "
+                "hábitos sigue siendo fundamental "
+                "durante la etapa escolar."
             )
 
         else:
+
             introduccion = ""
+
+        # =============================================
+        # NOMBRE DE ARCHIVO
+        # =============================================
 
         nombre_archivo = (
             f"publicaciones/"
             f"{actividad.lower().replace(' ', '_')}.txt"
         )
 
-        with open(nombre_archivo, "w", encoding="utf-8") as salida:
+        # =============================================
+        # ESCRITURA
+        # =============================================
+
+        with open(
+            nombre_archivo,
+            "w",
+            encoding="utf-8"
+        ) as salida:
 
             salida.write(f"""
 =========================================
@@ -117,50 +215,4 @@ Mostrar a los participantes aprendiendo y disfrutando.
 
 ESCENA 3:
 
-Mostrar un momento destacado de la actividad.
-
-MENSAJE:
-
-{fila['mensaje_base']}
-
-VALOR:
-
-{fila['valor_cultural']}
-
-CTA:
-
-{fila['cta']}
-
-=========================================
-PREGUNTA DE INTERACCIÓN
-=========================================
-
-¿Crees que actividades como {actividad} deberían tener más presencia entre los niños?
-
-✅ Sí
-
-✅ No
-
-✅ Depende de la actividad
-
-=========================================
-IDEA PARA CARTEL
-=========================================
-
-ACTIVIDAD:
-
-{actividad}
-
-MENSAJE:
-
-{fila['razon_practica']}.
-
-{fila['valor_cultural']}.
-
-{fila['cta']}.
-
-""")
-
-        contador += 1
-
-print(f"{contador} publicaciones generadas correctamente.")
+Mostrar un momento destacado de la actividad.")
