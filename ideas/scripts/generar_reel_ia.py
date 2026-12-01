@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -135,7 +136,9 @@ def validar_plan(plan):
 
     for numero, escena in enumerate(escenas, start=1):
         if not isinstance(escena, dict):
-            raise ValueError(f"La escena {numero} no tiene el formato esperado.")
+            raise ValueError(
+                f"La escena {numero} no tiene el formato esperado."
+            )
 
         if escena.get("elemento") not in ELEMENTOS_PERMITIDOS:
             raise ValueError(
@@ -211,28 +214,64 @@ Llamada a la acción aprobada que deberá respetar sin modificar:
         },
     }
 
-    solicitud = Request(
-        url,
-        data=json.dumps(cuerpo).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-        },
-        method="POST",
-    )
+    datos_solicitud = json.dumps(cuerpo).encode("utf-8")
+    codigos_reintentables = {500, 502, 503, 504}
+    max_intentos = 4
+    resultado = None
 
-    try:
-        with urlopen(solicitud, timeout=90) as respuesta:
-            resultado = json.loads(respuesta.read().decode("utf-8"))
-    except HTTPError as error:
-        detalle = error.read().decode("utf-8", errors="replace")
-        raise RuntimeError(
-            f"Gemini respondió con HTTP {error.code}: {detalle}"
-        ) from error
-    except (URLError, TimeoutError) as error:
-        raise RuntimeError(
-            f"No se pudo completar la conexión con Gemini: {error}"
-        ) from error
+    for intento in range(1, max_intentos + 1):
+        solicitud = Request(
+            url,
+            data=datos_solicitud,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
+
+        try:
+            with urlopen(solicitud, timeout=120) as respuesta:
+                resultado = json.loads(respuesta.read().decode("utf-8"))
+            break
+
+        except HTTPError as error:
+            detalle = error.read().decode("utf-8", errors="replace")
+
+            if error.code not in codigos_reintentables:
+                raise RuntimeError(
+                    f"Gemini respondió con HTTP {error.code}: {detalle}"
+                ) from error
+
+            if intento == max_intentos:
+                raise RuntimeError(
+                    f"Gemini siguió respondiendo con HTTP {error.code} "
+                    f"después de {max_intentos} intentos: {detalle}"
+                ) from error
+
+            espera = 10 * (2 ** (intento - 1))
+            print(
+                f"Gemini respondió con HTTP {error.code}. "
+                f"Reintento {intento + 1}/{max_intentos} "
+                f"en {espera} segundos.",
+                flush=True,
+            )
+            time.sleep(espera)
+
+        except (URLError, TimeoutError) as error:
+            if intento == max_intentos:
+                raise RuntimeError(
+                    f"Gemini no respondió tras {max_intentos} intentos: {error}"
+                ) from error
+
+            espera = 10 * (2 ** (intento - 1))
+            print(
+                "Gemini no respondió a tiempo. "
+                f"Reintento {intento + 1}/{max_intentos} "
+                f"en {espera} segundos.",
+                flush=True,
+            )
+            time.sleep(espera)
 
     try:
         texto = resultado["candidates"][0]["content"]["parts"][0]["text"]
