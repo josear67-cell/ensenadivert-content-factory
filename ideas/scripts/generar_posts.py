@@ -5,11 +5,11 @@ import os
 # CONFIGURACIÓN
 # =====================================================
 
-os.makedirs("publicaciones", exist_ok=True)
-
 WEB = "www.ensenadivert.com"
 EMAIL = "info@ensenadivert.com"
 TELEFONO = "652 364 017"
+
+os.makedirs("publicaciones", exist_ok=True)
 
 COLUMNAS_REQUERIDAS = [
     "categoria",
@@ -45,9 +45,9 @@ def generar_publicacion(fila):
 
 La música sigue siendo una de las formas más accesibles de acercarse a la cultura.
 
-{fila['razon_practica']} permite descubrir un instrumento y desarrollar el interés por la música desde edades tempranas.
+{fila['razon_practica']} permite descubrir nuevas formas de escuchar, interpretar y disfrutar la música.
 
-{fila['mensaje_base']}.
+{fila['valor_cultural']} ayuda a mantener viva una parte importante de nuestro patrimonio cultural.
 
 🌐 {WEB}
 📧 {EMAIL}
@@ -69,7 +69,7 @@ Las actividades artísticas siguen teniendo un papel importante en la infancia.
 
 {fila['razon_practica']} permite acercarse a formas de expresión que continúan formando parte de nuestra cultura.
 
-{fila['mensaje_base']}.
+{fila['valor_cultural']} sigue siendo una forma valiosa de fomentar la creatividad y la participación.
 
 🌐 {WEB}
 📧 {EMAIL}
@@ -87,11 +87,11 @@ Las actividades artísticas siguen teniendo un papel importante en la infancia.
         return f"""
 {actividad.upper()}
 
-La curiosidad científica sigue siendo una herramienta fundamental para aprender.
+La ciencia sigue siendo una herramienta fundamental para comprender el mundo que nos rodea.
 
-{fila['razon_practica']} ayuda a descubrir cómo funciona el mundo mediante actividades prácticas y participativas.
+{fila['razon_practica']} acerca conceptos científicos mediante experiencias prácticas y participativas.
 
-{fila['mensaje_base']}.
+{fila['valor_cultural']} ayuda a mantener viva la curiosidad y el interés por aprender.
 
 🌐 {WEB}
 📧 {EMAIL}
@@ -109,11 +109,11 @@ La curiosidad científica sigue siendo una herramienta fundamental para aprender
         return f"""
 {actividad.upper()}
 
-Aprender con buenos hábitos sigue siendo fundamental durante la etapa escolar.
+Aprender con buenos hábitos sigue siendo una parte importante de la etapa escolar.
 
-{fila['razon_practica']} ayuda a desarrollar organización y continuidad en el aprendizaje diario.
+{fila['razon_practica']} ayuda a mejorar la organización y las rutinas de aprendizaje.
 
-{fila['mensaje_base']}.
+{fila['valor_cultural']} facilita aprovechar mejor cada etapa educativa.
 
 🌐 {WEB}
 📧 {EMAIL}
@@ -139,23 +139,18 @@ def generar_reel(fila):
     actividad = fila["actividad"]
 
     if enfoque == "musical":
-
         hook = "¿Tu hijo ha probado alguna vez un instrumento musical?"
 
     elif enfoque == "artistico":
-
         hook = "Crear también es una forma de aprender."
 
     elif enfoque == "cientifico":
-
         hook = "Todo descubrimiento empieza con una pregunta."
 
     elif enfoque == "educativo":
-
         hook = "¿Qué hábitos ayudan realmente a aprender mejor?"
 
     else:
-
         hook = "¿Conocías esta actividad?"
 
     return f"""
@@ -173,7 +168,7 @@ Mostrar a los participantes realizando la actividad.
 
 ESCENA 3:
 
-Mostrar una práctica, trabajo o resultado final.
+Mostrar una práctica, proyecto o resultado final.
 
 MENSAJE:
 
@@ -324,6 +319,7 @@ with open(
     for fila in lector:
 
         actividad = fila["actividad"].strip()
+
         enfoque = fila["enfoque"].strip().lower()
 
         if enfoque not in ENFOQUES_VALIDOS:
@@ -407,4 +403,5 @@ IDEA PARA CARTEL
 
 print("")
 print(f"{contador} publicaciones generadas correctamente.")
+print("")
 print("")
