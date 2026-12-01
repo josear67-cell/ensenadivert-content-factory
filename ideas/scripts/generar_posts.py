@@ -1,40 +1,9 @@
 import csv
 import os
 
-# Crear carpeta de salida si no existe
 os.makedirs("publicaciones", exist_ok=True)
 
-# =========================
-# CARGAR EMOCIONES
-# =========================
-
-emociones = {}
-
-with open("ideas/emociones.csv", encoding="utf-8") as f:
-
-    lector = csv.DictReader(f)
-
-    for fila in lector:
-        emociones[fila["emocion"]] = fila["hook"]
-
-# =========================
-# CARGAR BENEFICIOS
-# =========================
-
-beneficios = {}
-
-with open("ideas/beneficios.csv", encoding="utf-8") as f:
-
-    lector = csv.DictReader(f)
-
-    for fila in lector:
-        beneficios[fila["beneficio"]] = fila["mensaje"]
-
-# =========================
-# GENERAR CONTENIDOS
-# =========================
-
-contador = 1
+contador = 0
 
 with open("ideas/ideas.csv", encoding="utf-8") as f:
 
@@ -43,21 +12,6 @@ with open("ideas/ideas.csv", encoding="utf-8") as f:
     for fila in lector:
 
         actividad = fila["actividad"]
-
-        beneficio_principal = beneficios.get(
-            fila["beneficio_principal"],
-            fila["beneficio_principal"]
-        )
-
-        beneficio_secundario = beneficios.get(
-            fila["beneficio_secundario"],
-            fila["beneficio_secundario"]
-        )
-
-        hook = emociones.get(
-            fila["emocion"],
-            fila["emocion"]
-        )
 
         nombre_archivo = (
             f"publicaciones/"
@@ -74,75 +28,40 @@ ACTIVIDAD
 {actividad}
 
 =========================================
-HOOK
+PUBLICACIÓN
 =========================================
 
-{hook}
+{actividad.upper()}
 
-=========================================
-HISTORIA
-=========================================
+Cada vez menos niños tienen contacto con actividades culturales como {actividad}.
 
-{fila['historia']}
+{fila['razon_practica']} es una oportunidad para descubrir nuevas habilidades y experiencias.
 
-=========================================
-OBJECIÓN FRECUENTE
-=========================================
+{fila['valor_cultural']}.
 
-{fila['objecion_padres']}
-
-=========================================
-RESPUESTA A LA OBJECIÓN
-=========================================
-
-{fila['respuesta_objecion']}
-
-=========================================
-PUBLICACIÓN INSTAGRAM / FACEBOOK
-=========================================
-
-{hook}
-
-{fila['historia']}
-
-Muchas familias piensan:
-
-"{fila['objecion_padres']}"
-
-Sin embargo:
-
-{fila['respuesta_objecion']}
-
-Además, esta actividad ayuda a:
-
-✅ {beneficio_principal}
-
-✅ {beneficio_secundario}
+{fila['mensaje_base']}
 
 {fila['cta']}
 
 #Ensenadivert
 #{actividad.replace(" ", "")}
-#AprenderJugando
+#CulturaInfantil
 
 =========================================
 GUION REEL / TIKTOK
 =========================================
 
-HOOK:
-{hook}
-
 ESCENA 1:
-Mostrar niños participando en {actividad}.
+Mostrar la actividad {actividad}.
 
 ESCENA 2:
-Mostrar una experiencia de aprendizaje o superación.
+Mostrar a los participantes aprendiendo y disfrutando.
 
 ESCENA 3:
-Mostrar resultados, sonrisa o logro conseguido.
+Mostrar el resultado final de la actividad.
 
 MENSAJE:
-{fila['mensaje_base']}
+{fila['valor_cultural']}.
 
 CTA:
 {fila['cta']}
@@ -151,15 +70,14 @@ CTA:
 PREGUNTA DE INTERACCIÓN
 =========================================
 
-¿Qué es lo más importante para ti al elegir una actividad extraescolar?
+¿Crees que las actividades culturales deberían tener más presencia entre los niños?
 
-A) Que aprenda
-B) Que se divierta
-C) Que gane confianza
-D) Que haga nuevos amigos
+✅ Sí
+✅ No
+✅ Depende de la actividad
 
 """)
 
         contador += 1
 
-print(f"{contador - 1} contenidos generados correctamente.")
+print(f"{contador} publicaciones generadas correctamente.")
