@@ -18,11 +18,12 @@ jobs:
       - name: Instalar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Ejecutar script
         run: python ideas/scripts/generar_posts.py
 
-              - name: Ver resultados
+      - name: Ver resultados
         run: |
+          pwd
           ls -R
