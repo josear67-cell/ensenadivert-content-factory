@@ -44,7 +44,12 @@ jobs:
           ACTIVIDAD: ${{ inputs.actividad }}
         run: python ideas/scripts/generar_reel_ia.py "$ACTIVIDAD"
 
-      - name: Renderizar el reel
+      - name: Renderizar Guitarra con personaje y música
+        if: ${{ inputs.actividad == 'Guitarra' }}
+        run: python ideas/scripts/render_reel_guitarra.py
+
+      - name: Renderizar las demás actividades
+        if: ${{ inputs.actividad != 'Guitarra' }}
         env:
           ACTIVIDAD: ${{ inputs.actividad }}
         run: python ideas/scripts/render_reel.py "$ACTIVIDAD"
@@ -54,5 +59,7 @@ jobs:
         with:
           name: reel-animado
           path: reels/*.mp4
+          if-no-files-found: error
+          retention-days: 7
           if-no-files-found: error
           retention-days: 7
