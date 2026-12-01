@@ -26,10 +26,210 @@ ENFOQUES_VALIDOS = [
 ]
 
 # =====================================================
+# GENERADORES DE TEXTO
+# =====================================================
+
+def generar_publicacion(fila):
+
+    actividad = fila["actividad"]
+    enfoque = fila["enfoque"]
+
+    if enfoque == "musical":
+
+        return f"""
+{actividad.upper()}
+
+La música sigue siendo una de las formas más accesibles de acercarse a la cultura.
+
+{fila['razon_practica']} permite descubrir nuevas formas de escuchar, interpretar y disfrutar la música.
+
+{fila['mensaje_base']}.
+
+{fila['cta']}.
+
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#MusicaInfantil
+"""
+
+    elif enfoque == "artistico":
+
+        return f"""
+{actividad.upper()}
+
+Las actividades artísticas siguen teniendo un lugar importante en la infancia.
+
+{fila['razon_practica']} permite acercarse a formas de expresión que siguen formando parte de nuestra cultura.
+
+{fila['mensaje_base']}.
+
+{fila['cta']}.
+
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#CulturaInfantil
+"""
+
+    elif enfoque == "cientifico":
+
+        return f"""
+{actividad.upper()}
+
+La curiosidad científica sigue siendo una herramienta fundamental para comprender el mundo.
+
+{fila['razon_practica']} ayuda a descubrir la ciencia a través de experiencias prácticas.
+
+{fila['mensaje_base']}.
+
+{fila['cta']}.
+
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#CienciaDivertida
+"""
+
+    elif enfoque == "educativo":
+
+        return f"""
+{actividad.upper()}
+
+Aprender con seguridad y buenos hábitos sigue siendo fundamental en la etapa escolar.
+
+{fila['razon_practica']} ayuda a afrontar el aprendizaje diario con mayor organización y confianza.
+
+{fila['mensaje_base']}.
+
+{fila['cta']}.
+
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#EducacionInfantil
+"""
+
+    return ""
+
+
+def generar_reel(fila):
+
+    actividad = fila["actividad"]
+
+    return f"""
+HOOK:
+
+¿Conocías esta actividad?
+
+ESCENA 1:
+
+Mostrar la actividad {actividad}.
+
+ESCENA 2:
+
+Mostrar a los participantes realizando la actividad.
+
+ESCENA 3:
+
+Mostrar una tarea, práctica o resultado final.
+
+MENSAJE:
+
+{fila['mensaje_base']}
+
+CTA:
+
+{fila['cta']}
+"""
+
+
+def generar_interaccion(fila):
+
+    enfoque = fila["enfoque"]
+    actividad = fila["actividad"]
+
+    if enfoque == "musical":
+
+        return f"""
+¿Tu hijo ha probado alguna vez un instrumento musical?
+
+✅ Sí
+
+✅ No
+
+✅ Le gustaría hacerlo
+"""
+
+    elif enfoque == "artistico":
+
+        return f"""
+¿Qué actividad artística te gustaría ver más a menudo?
+
+✅ Música
+
+✅ Danza
+
+✅ Dibujo
+
+✅ Teatro
+"""
+
+    elif enfoque == "cientifico":
+
+        return f"""
+¿Qué tema despierta más curiosidad en los niños?
+
+✅ Ciencia
+
+✅ Tecnología
+
+✅ Naturaleza
+
+✅ Experimentos
+"""
+
+    elif enfoque == "educativo":
+
+        return f"""
+¿Cuál consideras más importante durante la etapa escolar?
+
+✅ Organización
+
+✅ Comprensión
+
+✅ Constancia
+
+✅ Motivación
+"""
+
+    return f"""
+¿Conocías la actividad {actividad}?
+
+✅ Sí
+
+✅ No
+"""
+
+
+def generar_cartel(fila):
+
+    return f"""
+ACTIVIDAD:
+
+{fila['actividad']}
+
+MENSAJE:
+
+{fila['mensaje_base']}
+
+{fila['cta']}
+"""
+
+# =====================================================
 # CARGA CSV
 # =====================================================
 
-with open("ideas/ideas.csv", encoding="utf-8") as archivo_csv:
+with open(
+    "ideas/ideas.csv",
+    encoding="utf-8"
+) as archivo_csv:
 
     lector = csv.DictReader(archivo_csv)
 
@@ -55,6 +255,7 @@ with open("ideas/ideas.csv", encoding="utf-8") as archivo_csv:
     for fila in lector:
 
         actividad = fila["actividad"].strip()
+
         enfoque = fila["enfoque"].strip().lower()
 
         if enfoque not in ENFOQUES_VALIDOS:
@@ -64,34 +265,6 @@ with open("ideas/ideas.csv", encoding="utf-8") as archivo_csv:
             )
 
             raise SystemExit(1)
-
-        if enfoque == "musical":
-
-            introduccion = (
-                "Cada vez menos niños tienen contacto con instrumentos musicales."
-            )
-
-        elif enfoque == "artistico":
-
-            introduccion = (
-                "Las actividades artísticas siguen siendo una parte importante de nuestra cultura."
-            )
-
-        elif enfoque == "cientifico":
-
-            introduccion = (
-                "La curiosidad científica ayuda a comprender mejor el mundo que nos rodea."
-            )
-
-        elif enfoque == "educativo":
-
-            introduccion = (
-                "Aprender con seguridad y buenos hábitos sigue siendo fundamental durante la etapa escolar."
-            )
-
-        else:
-
-            introduccion = ""
 
         nombre_archivo = (
             f"publicaciones/"
@@ -133,81 +306,25 @@ MENSAJE PRINCIPAL
 PUBLICACIÓN INSTAGRAM / FACEBOOK
 =========================================
 
-{actividad.upper()}
-
-{introduccion}
-
-{fila['razon_practica']}.
-
-{fila['valor_cultural']}.
-
-{fila['mensaje_base']}.
-
-{fila['cta']}.
-
-#Ensenadivert
-#{actividad.replace(" ", "")}
-#CulturaInfantil
+{generar_publicacion(fila)}
 
 =========================================
 GUION REEL / TIKTOK
 =========================================
 
-HOOK:
-
-¿Conocías esta actividad?
-
-ESCENA 1:
-
-Mostrar la actividad {actividad}.
-
-ESCENA 2:
-
-Mostrar a los participantes aprendiendo y disfrutando.
-
-ESCENA 3:
-
-Mostrar un momento destacado de la actividad.
-
-MENSAJE:
-
-{fila['mensaje_base']}
-
-VALOR:
-
-{fila['valor_cultural']}
-
-CTA:
-
-{fila['cta']}
+{generar_reel(fila)}
 
 =========================================
 PREGUNTA DE INTERACCIÓN
 =========================================
 
-¿Crees que actividades como {actividad} deberían tener más presencia entre los niños?
-
-✅ Sí
-
-✅ No
-
-✅ Depende de la actividad
+{generar_interaccion(fila)}
 
 =========================================
 IDEA PARA CARTEL
 =========================================
 
-ACTIVIDAD:
-
-{actividad}
-
-MENSAJE:
-
-{fila['razon_practica']}.
-
-{fila['valor_cultural']}.
-
-{fila['cta']}.
+{generar_cartel(fila)}
 """
 
         with open(
@@ -222,4 +339,5 @@ MENSAJE:
 
 print("")
 print(f"{contador} publicaciones generadas correctamente.")
+print("")
 print("")
