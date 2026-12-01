@@ -29,10 +29,7 @@ ENFOQUES_VALIDOS = [
 # CARGA CSV
 # =====================================================
 
-with open(
-    "ideas/ideas.csv",
-    encoding="utf-8"
-) as archivo_csv:
+with open("ideas/ideas.csv", encoding="utf-8") as archivo_csv:
 
     lector = csv.DictReader(archivo_csv)
 
@@ -46,10 +43,7 @@ with open(
 
     if faltantes:
 
-        print("")
-        print("ERROR DE ESTRUCTURA CSV")
-        print("Faltan columnas obligatorias:")
-        print("")
+        print("ERROR: faltan columnas obligatorias:")
 
         for columna in faltantes:
             print(f"- {columna}")
@@ -58,10 +52,6 @@ with open(
 
     contador = 0
 
-    # =================================================
-    # GENERACIÓN DE CONTENIDOS
-    # =================================================
-
     for fila in lector:
 
         actividad = fila["actividad"].strip()
@@ -69,84 +59,46 @@ with open(
 
         if enfoque not in ENFOQUES_VALIDOS:
 
-            print("")
-            print("ERROR DE VALIDACIÓN")
-            print("")
             print(
-                f"Actividad: {actividad}"
+                f"ERROR: enfoque '{enfoque}' no válido en '{actividad}'"
             )
-            print(
-                f"Enfoque no válido: {enfoque}"
-            )
-            print("")
-            print(
-                "Valores permitidos:"
-            )
-
-            for valor in ENFOQUES_VALIDOS:
-                print(f"- {valor}")
 
             raise SystemExit(1)
-
-        # =============================================
-        # INTRODUCCIÓN SEGÚN ENFOQUE
-        # =============================================
 
         if enfoque == "musical":
 
             introduccion = (
-                "Cada vez menos niños tienen contacto "
-                "con instrumentos musicales."
+                "Cada vez menos niños tienen contacto con instrumentos musicales."
             )
 
         elif enfoque == "artistico":
 
             introduccion = (
-                "Las actividades artísticas siguen "
-                "siendo una parte importante de "
-                "nuestra cultura."
+                "Las actividades artísticas siguen siendo una parte importante de nuestra cultura."
             )
 
         elif enfoque == "cientifico":
 
             introduccion = (
-                "La curiosidad científica ayuda a "
-                "comprender mejor el mundo que "
-                "nos rodea."
+                "La curiosidad científica ayuda a comprender mejor el mundo que nos rodea."
             )
 
         elif enfoque == "educativo":
 
             introduccion = (
-                "Aprender con seguridad y buenos "
-                "hábitos sigue siendo fundamental "
-                "durante la etapa escolar."
+                "Aprender con seguridad y buenos hábitos sigue siendo fundamental durante la etapa escolar."
             )
 
         else:
 
             introduccion = ""
 
-        # =============================================
-        # NOMBRE DE ARCHIVO
-        # =============================================
-
         nombre_archivo = (
             f"publicaciones/"
             f"{actividad.lower().replace(' ', '_')}.txt"
         )
 
-        # =============================================
-        # ESCRITURA
-        # =============================================
-
-        with open(
-            nombre_archivo,
-            "w",
-            encoding="utf-8"
-        ) as salida:
-
-            salida.write(f"""
+        contenido = f"""
 =========================================
 ACTIVIDAD
 =========================================
@@ -215,4 +167,59 @@ Mostrar a los participantes aprendiendo y disfrutando.
 
 ESCENA 3:
 
-Mostrar un momento destacado de la actividad.")
+Mostrar un momento destacado de la actividad.
+
+MENSAJE:
+
+{fila['mensaje_base']}
+
+VALOR:
+
+{fila['valor_cultural']}
+
+CTA:
+
+{fila['cta']}
+
+=========================================
+PREGUNTA DE INTERACCIÓN
+=========================================
+
+¿Crees que actividades como {actividad} deberían tener más presencia entre los niños?
+
+✅ Sí
+
+✅ No
+
+✅ Depende de la actividad
+
+=========================================
+IDEA PARA CARTEL
+=========================================
+
+ACTIVIDAD:
+
+{actividad}
+
+MENSAJE:
+
+{fila['razon_practica']}.
+
+{fila['valor_cultural']}.
+
+{fila['cta']}.
+"""
+
+        with open(
+            nombre_archivo,
+            "w",
+            encoding="utf-8"
+        ) as salida:
+
+            salida.write(contenido)
+
+        contador += 1
+
+print("")
+print(f"{contador} publicaciones generadas correctamente.")
+print("")
