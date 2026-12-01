@@ -8,13 +8,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Instalar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Ejecutar script
-        run: python scripts/generar_posts.py
+      - name: Mostrar estructura
+        run: |
+          pwd
+          ls -R
