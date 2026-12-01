@@ -7,6 +7,10 @@ import os
 
 os.makedirs("publicaciones", exist_ok=True)
 
+WEB = "www.ensenadivert.com"
+EMAIL = "info@ensenadivert.com"
+TELEFONO = "652 364 017"
+
 COLUMNAS_REQUERIDAS = [
     "categoria",
     "actividad",
@@ -26,7 +30,7 @@ ENFOQUES_VALIDOS = [
 ]
 
 # =====================================================
-# GENERADORES DE TEXTO
+# PUBLICACIONES
 # =====================================================
 
 def generar_publicacion(fila):
@@ -41,9 +45,13 @@ def generar_publicacion(fila):
 
 La música sigue siendo una de las formas más accesibles de acercarse a la cultura.
 
-{fila['razon_practica']} permite descubrir nuevas formas de escuchar, interpretar y disfrutar la música.
+{fila['razon_practica']} permite descubrir un instrumento y desarrollar el interés por la música desde edades tempranas.
 
 {fila['mensaje_base']}.
+
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
 
 {fila['cta']}.
 
@@ -57,11 +65,15 @@ La música sigue siendo una de las formas más accesibles de acercarse a la cult
         return f"""
 {actividad.upper()}
 
-Las actividades artísticas siguen teniendo un lugar importante en la infancia.
+Las actividades artísticas siguen teniendo un papel importante en la infancia.
 
-{fila['razon_practica']} permite acercarse a formas de expresión que siguen formando parte de nuestra cultura.
+{fila['razon_practica']} permite acercarse a formas de expresión que continúan formando parte de nuestra cultura.
 
 {fila['mensaje_base']}.
+
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
 
 {fila['cta']}.
 
@@ -75,11 +87,15 @@ Las actividades artísticas siguen teniendo un lugar importante en la infancia.
         return f"""
 {actividad.upper()}
 
-La curiosidad científica sigue siendo una herramienta fundamental para comprender el mundo.
+La curiosidad científica sigue siendo una herramienta fundamental para aprender.
 
-{fila['razon_practica']} ayuda a descubrir la ciencia a través de experiencias prácticas.
+{fila['razon_practica']} ayuda a descubrir cómo funciona el mundo mediante actividades prácticas y participativas.
 
 {fila['mensaje_base']}.
+
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
 
 {fila['cta']}.
 
@@ -93,11 +109,15 @@ La curiosidad científica sigue siendo una herramienta fundamental para comprend
         return f"""
 {actividad.upper()}
 
-Aprender con seguridad y buenos hábitos sigue siendo fundamental en la etapa escolar.
+Aprender con buenos hábitos sigue siendo fundamental durante la etapa escolar.
 
-{fila['razon_practica']} ayuda a afrontar el aprendizaje diario con mayor organización y confianza.
+{fila['razon_practica']} ayuda a desarrollar organización y continuidad en el aprendizaje diario.
 
 {fila['mensaje_base']}.
+
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
 
 {fila['cta']}.
 
@@ -109,14 +129,39 @@ Aprender con seguridad y buenos hábitos sigue siendo fundamental en la etapa es
     return ""
 
 
+# =====================================================
+# REELS
+# =====================================================
+
 def generar_reel(fila):
 
+    enfoque = fila["enfoque"]
     actividad = fila["actividad"]
+
+    if enfoque == "musical":
+
+        hook = "¿Tu hijo ha probado alguna vez un instrumento musical?"
+
+    elif enfoque == "artistico":
+
+        hook = "Crear también es una forma de aprender."
+
+    elif enfoque == "cientifico":
+
+        hook = "Todo descubrimiento empieza con una pregunta."
+
+    elif enfoque == "educativo":
+
+        hook = "¿Qué hábitos ayudan realmente a aprender mejor?"
+
+    else:
+
+        hook = "¿Conocías esta actividad?"
 
     return f"""
 HOOK:
 
-¿Conocías esta actividad?
+{hook}
 
 ESCENA 1:
 
@@ -128,7 +173,7 @@ Mostrar a los participantes realizando la actividad.
 
 ESCENA 3:
 
-Mostrar una tarea, práctica o resultado final.
+Mostrar una práctica, trabajo o resultado final.
 
 MENSAJE:
 
@@ -137,17 +182,28 @@ MENSAJE:
 CTA:
 
 {fila['cta']}
+
+CONTACTO:
+
+🌐 {WEB}
+
+📧 {EMAIL}
+
+📞 {TELEFONO}
 """
 
+
+# =====================================================
+# INTERACCIÓN
+# =====================================================
 
 def generar_interaccion(fila):
 
     enfoque = fila["enfoque"]
-    actividad = fila["actividad"]
 
     if enfoque == "musical":
 
-        return f"""
+        return """
 ¿Tu hijo ha probado alguna vez un instrumento musical?
 
 ✅ Sí
@@ -159,8 +215,8 @@ def generar_interaccion(fila):
 
     elif enfoque == "artistico":
 
-        return f"""
-¿Qué actividad artística te gustaría ver más a menudo?
+        return """
+¿Qué actividad artística te gustaría ver más presente?
 
 ✅ Música
 
@@ -173,8 +229,8 @@ def generar_interaccion(fila):
 
     elif enfoque == "cientifico":
 
-        return f"""
-¿Qué tema despierta más curiosidad en los niños?
+        return """
+¿Qué despierta más curiosidad en los niños?
 
 ✅ Ciencia
 
@@ -187,8 +243,8 @@ def generar_interaccion(fila):
 
     elif enfoque == "educativo":
 
-        return f"""
-¿Cuál consideras más importante durante la etapa escolar?
+        return """
+¿Qué consideras más importante durante la etapa escolar?
 
 ✅ Organización
 
@@ -199,14 +255,18 @@ def generar_interaccion(fila):
 ✅ Motivación
 """
 
-    return f"""
-¿Conocías la actividad {actividad}?
+    return """
+¿Conocías esta actividad?
 
 ✅ Sí
 
 ✅ No
 """
 
+
+# =====================================================
+# CARTEL
+# =====================================================
 
 def generar_cartel(fila):
 
@@ -220,10 +280,19 @@ MENSAJE:
 {fila['mensaje_base']}
 
 {fila['cta']}
+
+CONTACTO:
+
+🌐 {WEB}
+
+📧 {EMAIL}
+
+📞 {TELEFONO}
 """
 
+
 # =====================================================
-# CARGA CSV
+# LECTURA CSV
 # =====================================================
 
 with open(
@@ -255,7 +324,6 @@ with open(
     for fila in lector:
 
         actividad = fila["actividad"].strip()
-
         enfoque = fila["enfoque"].strip().lower()
 
         if enfoque not in ENFOQUES_VALIDOS:
@@ -339,5 +407,4 @@ IDEA PARA CARTEL
 
 print("")
 print(f"{contador} publicaciones generadas correctamente.")
-print("")
 print("")
