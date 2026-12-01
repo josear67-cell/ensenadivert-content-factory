@@ -151,7 +151,7 @@ def validar_plan(plan):
 
 
 def pedir_plan_visual(datos):
-        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError(
             "Falta GEMINI_API_KEY. "
