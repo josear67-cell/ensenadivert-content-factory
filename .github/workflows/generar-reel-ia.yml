@@ -61,5 +61,3 @@ jobs:
           path: reels/*.mp4
           if-no-files-found: error
           retention-days: 7
-          if-no-files-found: error
-          retention-days: 7
