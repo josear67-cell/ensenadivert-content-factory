@@ -34,9 +34,3 @@ Solicita información.
         contador += 1
 
 print("Posts generados correctamente")
-
-
-            salida.write(texto)
-
-print("Publicaciones creadas correctamente")
-print("Publicaciones creadas correctamente")
