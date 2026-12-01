@@ -1,11 +1,11 @@
-categoria,actividad,edad,razon_practica,valor_cultural,mensaje_base,cta
-musica,Guitarra,6-12,Aprender un instrumento musical,Acercar la música a los niños,La música forma parte de nuestra cultura y merece seguir presente en la infancia,Solicita información
-musica,Teclado,6-12,Iniciarse en el lenguaje musical,Descubrir diferentes estilos musicales,Aprender música puede ser una experiencia divertida y enriquecedora,Infórmate sin compromiso
-musica,Violin,6-12,Conocer un instrumento clásico,Mantener viva la tradición musical,El violín acerca a los niños a una parte importante del patrimonio musical,Reserva plaza
-musica,Ukelele,6-12,Empezar a tocar un instrumento de forma sencilla,Despertar interés por la música,Una forma amena de descubrir el mundo musical,Descubre la actividad
-arte,Arte divertido,3-12,Realizar proyectos creativos,Fomentar la expresión artística,El arte ayuda a que los niños exploren ideas y formas de expresión,Ven a conocernos
-danza,Ballet infantil,3-6,Iniciarse en la danza,Acercar las artes escénicas a los más pequeños,La danza es una forma de arte que también puede disfrutarse desde la infancia,Prueba una clase
-danza,Ballet primaria,6-12,Aprender fundamentos de danza,Conocer una disciplina artística clásica,El ballet forma parte de la historia cultural y artística de muchas generaciones,Conoce el programa
-danza,Baile moderno,6-12,Disfrutar del movimiento y la música,Explorar formas actuales de expresión artística,La danza sigue evolucionando y los niños pueden formar parte de ella,Solicita información
-ciencia,Ciencia divertida,6-12,Aprender mediante experimentos,Despertar interés por la ciencia,La curiosidad científica es parte fundamental del aprendizaje,Prueba un taller
-educacion,Apoyo escolar,6-12,Reforzar hábitos de estudio,Fomentar el gusto por aprender,Aprender con seguridad ayuda a aprovechar mejor la etapa escolar,Consulta horarios
+categoria,actividad,edad,enfoque,razon_practica,valor_cultural,mensaje_base,cta
+musica,Guitarra,6-12,musical,Aprender un instrumento musical,Acercar la música a los niños,La música forma parte de nuestra cultura y merece seguir presente en la infancia,Solicita información
+musica,Teclado,6-12,musical,Iniciarse en el lenguaje musical,Descubrir diferentes estilos musicales,Aprender música puede ser una experiencia divertida y enriquecedora,Infórmate sin compromiso
+musica,Violin,6-12,musical,Conocer un instrumento clásico,Mantener viva la tradición musical,El violín acerca a los niños a una parte importante del patrimonio musical,Reserva plaza
+musica,Ukelele,6-12,musical,Empezar a tocar un instrumento de forma sencilla,Despertar interés por la música,Una forma amena de descubrir el mundo musical,Descubre la actividad
+arte,Arte divertido,3-12,artistico,Realizar proyectos creativos,Fomentar la expresión artística,El arte ayuda a que los niños exploren ideas y formas de expresión,Ven a conocernos
+danza,Ballet infantil,3-6,artistico,Iniciarse en la danza,Acercar las artes escénicas a los más pequeños,La danza es una forma de arte que también puede disfrutarse desde la infancia,Prueba una clase
+danza,Ballet primaria,6-12,artistico,Aprender fundamentos de danza,Conocer una disciplina artística clásica,El ballet forma parte de la historia cultural y artística de muchas generaciones,Conoce el programa
+danza,Baile moderno,6-12,artistico,Disfrutar del movimiento y la música,Explorar formas actuales de expresión artística,La danza sigue evolucionando y los niños pueden formar parte de ella,Solicita información
+ciencia,Ciencia divertida,6-12,cientifico,Aprender mediante experimentos,Despertar interés por la ciencia,La curiosidad científica es parte fundamental del aprendizaje,Prueba un taller
+educacion,Apoyo escolar,6-12,educativo,Reforzar hábitos de estudio,Fomentar el gusto por aprender,Aprender con seguridad ayuda a aprovechar mejor la etapa escolar,Consulta horarios
