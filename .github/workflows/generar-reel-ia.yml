@@ -1,0 +1,58 @@
+name: Generar reel animado
+
+on:
+  workflow_dispatch:
+    inputs:
+      actividad:
+        description: Actividad que se convertirá en reel
+        required: true
+        type: choice
+        options:
+          - Guitarra
+          - Teclado
+          - Violin
+          - Ukelele
+          - Arte divertido
+          - Ballet infantil
+          - Ballet primaria
+          - Baile moderno
+          - Ciencia divertida
+          - Apoyo escolar
+
+permissions:
+  contents: read
+
+jobs:
+  generar-reel:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-ia.txt
+
+      - name: Pedir a Gemini el plan visual
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ACTIVIDAD: ${{ inputs.actividad }}
+        run: python ideas/scripts/generar_reel_ia.py "$ACTIVIDAD"
+
+      - name: Renderizar el reel
+        env:
+          ACTIVIDAD: ${{ inputs.actividad }}
+        run: python ideas/scripts/render_reel.py "$ACTIVIDAD"
+
+      - name: Guardar el vídeo para descargar
+        uses: actions/upload-artifact@v6
+        with:
+          name: reel-animado
+          path: reels/*.mp4
+          if-no-files-found: error
+          retention-days: 7
