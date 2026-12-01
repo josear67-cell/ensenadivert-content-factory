@@ -19,6 +19,7 @@ ANCHO = 720
 ALTO = 1280
 FPS = 24
 DURACION = 15
+
 WEB = "www.ensenadivert.com"
 TELEFONO = "652 364 017"
 
@@ -78,7 +79,14 @@ def envolver_texto(texto, fuente, ancho_maximo):
     return lineas
 
 
-def dibujar_bloque_texto(dibujo, texto, y, fuente, ancho_maximo=600, color=TEXTO):
+def dibujar_bloque_texto(
+    dibujo,
+    texto,
+    y,
+    fuente,
+    ancho_maximo=600,
+    color=TEXTO,
+):
     lineas = envolver_texto(texto, fuente, ancho_maximo)
     alto_linea = fuente.size + 14
     alto_total = len(lineas) * alto_linea
@@ -92,67 +100,73 @@ def dibujar_bloque_texto(dibujo, texto, y, fuente, ancho_maximo=600, color=TEXTO
         y_actual += alto_linea
 
 
-def dibujar_icono(dibujo, elemento, cx, cy, tamano, progreso):
-    escala = 0.82 + 0.18 * progreso
-    if elemento == "pulso":
+def dibujar_icono(imagen, elemento, cx, cy, tamano, progreso, movimiento):
+    if movimiento == "aparecer":
+        escala = 0.70 + 0.30 * progreso
+    elif movimiento == "pulso":
         escala = 0.92 + 0.08 * math.sin(progreso * math.pi)
+    else:
+        escala = 0.82 + 0.18 * progreso
 
     s = tamano * escala
     color = COLORES[int(progreso * 4) % len(COLORES)]
     ancho_trazo = max(6, int(s * 0.045))
 
+    capa = Image.new("RGBA", (ANCHO, ALTO), (0, 0, 0, 0))
+    trazo = ImageDraw.Draw(capa)
+
     if elemento == "nota_musical":
-        dibujo.ellipse(
+        trazo.ellipse(
             (cx - s * 0.38, cy + s * 0.12, cx - s * 0.08, cy + s * 0.37),
             fill=color,
         )
-        dibujo.ellipse(
+        trazo.ellipse(
             (cx + s * 0.08, cy + s * 0.02, cx + s * 0.38, cy + s * 0.27),
             fill=color,
         )
-        dibujo.line(
+        trazo.line(
             (cx - s * 0.08, cy + s * 0.24, cx - s * 0.08, cy - s * 0.40),
             fill=color,
             width=ancho_trazo,
         )
-        dibujo.line(
+        trazo.line(
             (cx + s * 0.38, cy + s * 0.14, cx + s * 0.38, cy - s * 0.50),
             fill=color,
             width=ancho_trazo,
         )
-        dibujo.line(
+        trazo.line(
             (cx - s * 0.08, cy - s * 0.40, cx + s * 0.38, cy - s * 0.50),
             fill=color,
             width=ancho_trazo,
         )
 
     elif elemento == "instrumento":
-        dibujo.ellipse(
+        trazo.ellipse(
             (cx - s * 0.30, cy - s * 0.08, cx + s * 0.20, cy + s * 0.48),
             fill=color,
         )
-        dibujo.ellipse(
+        trazo.ellipse(
             (cx - s * 0.20, cy - s * 0.32, cx + s * 0.10, cy + s * 0.10),
             fill=color,
         )
-        dibujo.rounded_rectangle(
+        trazo.rounded_rectangle(
             (cx - s * 0.02, cy - s * 0.72, cx + s * 0.11, cy + s * 0.16),
             radius=int(s * 0.04),
             fill=TEXTO,
         )
-        dibujo.line(
+        trazo.line(
             (cx + s * 0.02, cy - s * 0.66, cx + s * 0.02, cy + s * 0.36),
             fill=FONDO,
             width=max(2, int(s * 0.012)),
         )
 
     elif elemento == "pincel":
-        dibujo.line(
+        trazo.line(
             (cx - s * 0.36, cy + s * 0.35, cx + s * 0.26, cy - s * 0.32),
             fill=TEXTO,
             width=max(12, int(s * 0.12)),
         )
-        dibujo.polygon(
+        trazo.polygon(
             [
                 (cx + s * 0.20, cy - s * 0.26),
                 (cx + s * 0.39, cy - s * 0.47),
@@ -160,7 +174,7 @@ def dibujar_icono(dibujo, elemento, cx, cy, tamano, progreso):
             ],
             fill=color,
         )
-        dibujo.ellipse(
+        trazo.ellipse(
             (cx - s * 0.45, cy + s * 0.24, cx - s * 0.20, cy + s * 0.49),
             fill=AMARILLO,
         )
@@ -168,46 +182,46 @@ def dibujar_icono(dibujo, elemento, cx, cy, tamano, progreso):
     elif elemento == "probetas":
         for desplazamiento, color_tubo in [(-0.25, AZUL), (0.18, CORAL)]:
             x = cx + s * desplazamiento
-            dibujo.line(
+            trazo.line(
                 (x - s * 0.10, cy - s * 0.42, x - s * 0.10, cy + s * 0.19),
                 fill=TEXTO,
                 width=ancho_trazo,
             )
-            dibujo.line(
+            trazo.line(
                 (x + s * 0.10, cy - s * 0.42, x + s * 0.10, cy + s * 0.19),
                 fill=TEXTO,
                 width=ancho_trazo,
             )
-            dibujo.arc(
+            trazo.arc(
                 (x - s * 0.10, cy + s * 0.04, x + s * 0.10, cy + s * 0.34),
                 start=0,
                 end=180,
                 fill=TEXTO,
                 width=ancho_trazo,
             )
-            dibujo.line(
+            trazo.line(
                 (x - s * 0.07, cy + s * 0.18, x + s * 0.07, cy + s * 0.18),
                 fill=color_tubo,
                 width=ancho_trazo,
             )
-            dibujo.line(
+            trazo.line(
                 (x - s * 0.10, cy - s * 0.42, x + s * 0.10, cy - s * 0.42),
                 fill=TEXTO,
                 width=ancho_trazo,
             )
 
     elif elemento == "libro":
-        dibujo.rounded_rectangle(
+        trazo.rounded_rectangle(
             (cx - s * 0.48, cy - s * 0.34, cx - s * 0.02, cy + s * 0.38),
             radius=int(s * 0.05),
             fill=AZUL,
         )
-        dibujo.rounded_rectangle(
+        trazo.rounded_rectangle(
             (cx + s * 0.02, cy - s * 0.34, cx + s * 0.48, cy + s * 0.38),
             radius=int(s * 0.05),
             fill=CORAL,
         )
-        dibujo.line(
+        trazo.line(
             (cx, cy - s * 0.30, cx, cy + s * 0.36),
             fill=FONDO,
             width=max(4, int(s * 0.035)),
@@ -215,30 +229,50 @@ def dibujar_icono(dibujo, elemento, cx, cy, tamano, progreso):
 
     elif elemento == "estrella":
         puntos = []
+
         for i in range(10):
             angulo = -math.pi / 2 + i * math.pi / 5
             radio = s * (0.48 if i % 2 == 0 else 0.21)
             puntos.append(
-                (cx + math.cos(angulo) * radio, cy + math.sin(angulo) * radio)
+                (
+                    cx + math.cos(angulo) * radio,
+                    cy + math.sin(angulo) * radio,
+                )
             )
-        dibujo.polygon(puntos, fill=color)
+
+        trazo.polygon(puntos, fill=color)
 
     else:
-        dibujo.ellipse(
+        trazo.ellipse(
             (cx - s * 0.30, cy - s * 0.30, cx + s * 0.30, cy + s * 0.30),
             fill=AZUL,
         )
-        dibujo.ellipse(
+        trazo.ellipse(
             (cx - s * 0.12, cy - s * 0.12, cx + s * 0.12, cy + s * 0.12),
             fill=AMARILLO,
         )
+
+    if movimiento == "giro_suave":
+        angulo = 7 * math.sin(progreso * 2 * math.pi)
+        capa = capa.rotate(
+            angulo,
+            resample=Image.Resampling.BICUBIC,
+            center=(cx, cy),
+        )
+
+    imagen.paste(capa, (0, 0), capa)
 
 
 def crear_frame(datos, escenas, segundo):
     imagen = Image.new("RGB", (ANCHO, ALTO), FONDO)
     dibujo = ImageDraw.Draw(imagen)
 
-    dibujo.rounded_rectangle((36, 36, ANCHO - 36, ALTO - 36), radius=42, outline=AZUL, width=5)
+    dibujo.rounded_rectangle(
+        (36, 36, ANCHO - 36, ALTO - 36),
+        radius=42,
+        outline=AZUL,
+        width=5,
+    )
     dibujo.ellipse((48, 190, 94, 236), fill=AMARILLO)
     dibujo.ellipse((ANCHO - 100, 510, ANCHO - 54, 556), fill=LILA)
     dibujo.ellipse((85, 1050, 135, 1100), fill=CORAL)
@@ -274,7 +308,7 @@ def crear_frame(datos, escenas, segundo):
     progreso = min(1.0, max(0.0, (segundo - inicio) / (fin - inicio)))
 
     if segundo < 13:
-        icono = escena["elemento"]
+        elemento = escena["elemento"]
         movimiento = escena["movimiento"]
 
         if movimiento == "deslizar":
@@ -283,12 +317,13 @@ def crear_frame(datos, escenas, segundo):
             desplazamiento_x = 0
 
         dibujar_icono(
-            dibujo,
-            icono,
+            imagen,
+            elemento,
             ANCHO // 2 + desplazamiento_x,
             y_icono,
             250,
             progreso,
+            movimiento,
         )
         dibujar_bloque_texto(
             dibujo,
@@ -347,7 +382,10 @@ def main():
     escenas = datos.get("plan_visual", {}).get("escenas", [])
 
     if len(escenas) != 3:
-        print("El plan visual debe contener exactamente 3 escenas.", file=sys.stderr)
+        print(
+            "El plan visual debe contener exactamente 3 escenas.",
+            file=sys.stderr,
+        )
         return 1
 
     CARPETA_VIDEOS.mkdir(parents=True, exist_ok=True)
@@ -362,9 +400,12 @@ def main():
             macro_block_size=1,
         ) as escritor:
             total_frames = FPS * DURACION
+
             for numero_frame in range(total_frames):
                 segundo = numero_frame / FPS
-                escritor.append_data(crear_frame(datos, escenas, segundo))
+                frame = crear_frame(datos, escenas, segundo)
+                escritor.append_data(frame)
+
     except Exception as error:
         print(f"No se pudo renderizar el vídeo: {error}", file=sys.stderr)
         return 1
@@ -374,4 +415,5 @@ def main():
 
 
 if __name__ == "__main__":
+    raise SystemExit(main())
     raise SystemExit(main())
