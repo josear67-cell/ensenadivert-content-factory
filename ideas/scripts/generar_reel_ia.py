@@ -45,14 +45,22 @@ MOVIMIENTOS_PERMITIDOS = {
 ESQUEMA_RESPUESTA = {
     "type": "OBJECT",
     "properties": {
-        "descripcion_visual": {"type": "STRING"},
+        "descripcion_visual": {
+            "type": "STRING",
+        },
         "escenas": {
             "type": "ARRAY",
             "items": {
                 "type": "OBJECT",
                 "properties": {
-                    "elemento": {"type": "STRING"},
-                    "movimiento": {"type": "STRING"},
+                    "elemento": {
+                        "type": "STRING",
+                        "enum": sorted(ELEMENTOS_PERMITIDOS),
+                    },
+                    "movimiento": {
+                        "type": "STRING",
+                        "enum": sorted(MOVIMIENTOS_PERMITIDOS),
+                    },
                 },
                 "required": ["elemento", "movimiento"],
             },
@@ -73,7 +81,11 @@ def buscar_actividad(nombre):
     if not CSV_IDEAS.exists():
         raise FileNotFoundError(f"No se encuentra el CSV: {CSV_IDEAS}")
 
-    with CSV_IDEAS.open("r", encoding="utf-8-sig", newline="") as archivo:
+    with CSV_IDEAS.open(
+        "r",
+        encoding="utf-8-sig",
+        newline="",
+    ) as archivo:
         lector = csv.DictReader(archivo)
         columnas = set(lector.fieldnames or [])
         faltantes = COLUMNAS_NECESARIAS - columnas
@@ -85,25 +97,66 @@ def buscar_actividad(nombre):
         filas = list(lector)
 
     for fila in filas:
-        if fila["actividad"].strip().casefold() == nombre.strip().casefold():
+        actividad_csv = (fila.get("actividad") or "").strip()
+
+        if actividad_csv.casefold() == nombre.strip().casefold():
             return {
-                columna: fila[columna].strip()
+                columna: (fila.get(columna) or "").strip()
                 for columna in COLUMNAS_NECESARIAS
             }
 
-    actividades = sorted(fila["actividad"].strip() for fila in filas)
+    actividades = sorted(
+        (fila.get("actividad") or "").strip()
+        for fila in filas
+        if fila.get("actividad")
+    )
+    disponibles = ", ".join(actividades)
+
     raise ValueError(
         f"No encuentro la actividad '{nombre}'. "
-        f"Actividades disponibles: {', '.join(actividades)}"
+        f"Actividades disponibles: {disponibles}"
     )
+
+
+def validar_plan(plan):
+    if not isinstance(plan, dict):
+        raise ValueError("La respuesta de Gemini no es un objeto JSON.")
+
+    descripcion = plan.get("descripcion_visual")
+    escenas = plan.get("escenas")
+
+    if not isinstance(descripcion, str):
+        raise ValueError("El plan no incluye una descripción visual válida.")
+
+    if not isinstance(escenas, list) or len(escenas) != 3:
+        raise ValueError(
+            "El plan de Gemini debe contener exactamente 3 escenas."
+        )
+
+    for numero, escena in enumerate(escenas, start=1):
+        if not isinstance(escena, dict):
+            raise ValueError(f"La escena {numero} no tiene el formato esperado.")
+
+        if escena.get("elemento") not in ELEMENTOS_PERMITIDOS:
+            raise ValueError(
+                f"Elemento gráfico no permitido en la escena {numero}."
+            )
+
+        if escena.get("movimiento") not in MOVIMIENTOS_PERMITIDOS:
+            raise ValueError(
+                f"Movimiento no permitido en la escena {numero}."
+            )
+
+    return plan
 
 
 def pedir_plan_visual(datos):
     api_key = os.environ.get("GEMINI_API_KEY")
+
     if not api_key:
         raise RuntimeError(
-            "Falta la variable GEMINI_API_KEY. "
-            "Guárdala como secreto de GitHub Actions o variable local."
+            "Falta GEMINI_API_KEY. "
+            "Guárdala como secreto de GitHub Actions."
         )
 
     modelo = os.environ.get("GEMINI_MODEL", "gemini-3.7-flash")
@@ -115,13 +168,14 @@ def pedir_plan_visual(datos):
     instrucciones = f"""
 Diseña el plan visual de una animación vertical breve para redes sociales.
 
-La animación debe usar solo formas e iconos vectoriales sencillos.
+Usa formas e iconos vectoriales sencillos.
 No incluyas niños, personas, caras, fotografías ni imágenes realistas.
 No inventes promesas ni añadas texto para poner en pantalla.
-No reescribas los textos aprobados: solo decide elementos gráficos
-y movimientos suaves para acompañarlos.
+No reescribas los textos aprobados.
+Tu respuesta solo debe decidir elementos gráficos y movimientos suaves.
 
 Devuelve exactamente 3 escenas visuales.
+
 Para cada escena, elige un elemento de esta lista:
 {", ".join(sorted(ELEMENTOS_PERMITIDOS))}
 
@@ -136,10 +190,10 @@ Edad: {datos["edad"]}
 Razón práctica: {datos["razon_practica"]}
 Valor cultural: {datos["valor_cultural"]}
 
-Texto aprobado que el vídeo deberá respetar, sin modificar:
+Texto aprobado que el vídeo deberá respetar sin modificar:
 {datos["mensaje_base"]}
 
-Llamada a la acción aprobada, que deberá respetarse, sin modificar:
+Llamada a la acción aprobada que deberá respetar sin modificar:
 {datos["cta"]}
 """
 
@@ -147,13 +201,13 @@ Llamada a la acción aprobada, que deberá respetarse, sin modificar:
         "contents": [
             {
                 "parts": [
-                    {"text": instrucciones}
-                ]
-            }
+                    {"text": instrucciones},
+                ],
+            },
         ],
         "generationConfig": {
             "responseMimeType": "application/json",
-            "responseSchema": ESQUEMA_RESPUESTA,
+            "responseJsonSchema": ESQUEMA_RESPUESTA,
             "temperature": 0.4,
         },
     }
@@ -176,8 +230,10 @@ Llamada a la acción aprobada, que deberá respetarse, sin modificar:
         raise RuntimeError(
             f"Gemini respondió con HTTP {error.code}: {detalle}"
         ) from error
-    except URLError as error:
-        raise RuntimeError(f"No se pudo conectar con Gemini: {error}") from error
+    except (URLError, TimeoutError) as error:
+        raise RuntimeError(
+            f"No se pudo completar la conexión con Gemini: {error}"
+        ) from error
 
     try:
         texto = resultado["candidates"][0]["content"]["parts"][0]["text"]
@@ -187,30 +243,16 @@ Llamada a la acción aprobada, que deberá respetarse, sin modificar:
             "Gemini no devolvió un plan JSON válido."
         ) from error
 
-    escenas = plan.get("escenas")
-    if not isinstance(escenas, list) or len(escenas) != 3:
-        raise ValueError("El plan de Gemini debe contener exactamente 3 escenas.")
-
-    for numero, escena in enumerate(escenas, start=1):
-        if escena.get("elemento") not in ELEMENTOS_PERMITIDOS:
-            raise ValueError(
-                f"Elemento gráfico no permitido en la escena {numero}."
-            )
-        if escena.get("movimiento") not in MOVIMIENTOS_PERMITIDOS:
-            raise ValueError(
-                f"Movimiento no permitido en la escena {numero}."
-            )
-
-    return plan
+    return validar_plan(plan)
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Genera un plan visual de animación para una actividad."
+        description="Genera un plan visual para una actividad."
     )
     parser.add_argument(
         "actividad",
-        help='Nombre exacto de una actividad del CSV, por ejemplo "Guitarra".',
+        help='Nombre de una actividad del CSV, por ejemplo "Guitarra".',
     )
     argumentos = parser.parse_args()
 
@@ -230,8 +272,8 @@ def main():
 
         carpeta = CARPETA_SALIDA / crear_slug(datos["actividad"])
         carpeta.mkdir(parents=True, exist_ok=True)
-        destino = carpeta / "plan_visual.json"
 
+        destino = carpeta / "plan_visual.json"
         destino.write_text(
             json.dumps(plan_completo, ensure_ascii=False, indent=2),
             encoding="utf-8",
