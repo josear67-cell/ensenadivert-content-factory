@@ -22,3 +22,7 @@ jobs:
 
       - name: Ejecutar script
         run: python ideas/scripts/generar_posts.py
+
+              - name: Ver resultados
+        run: |
+          ls -R
