@@ -10,6 +10,9 @@ EMAIL = "info@ensenadivert.com"
 TELEFONO = "652 364 017"
 
 os.makedirs("publicaciones", exist_ok=True)
+os.makedirs("guiones", exist_ok=True)
+os.makedirs("storyboards", exist_ok=True)
+os.makedirs("prompts", exist_ok=True)
 
 COLUMNAS_REQUERIDAS = [
     "categoria",
@@ -30,264 +33,7 @@ ENFOQUES_VALIDOS = [
 ]
 
 # =====================================================
-# PUBLICACIONES
-# =====================================================
-
-def generar_publicacion(fila):
-
-    actividad = fila["actividad"]
-    enfoque = fila["enfoque"]
-
-    if enfoque == "musical":
-
-        return f"""
-{actividad.upper()}
-
-La música sigue siendo una de las formas más accesibles de acercarse a la cultura.
-
-{fila['razon_practica']} permite descubrir nuevas formas de escuchar, interpretar y disfrutar la música.
-
-{fila['valor_cultural']} ayuda a mantener viva una parte importante de nuestro patrimonio cultural.
-
-🌐 {WEB}
-📧 {EMAIL}
-📞 {TELEFONO}
-
-{fila['cta']}.
-
-#Ensenadivert
-#{actividad.replace(" ", "")}
-#MusicaInfantil
-"""
-
-    elif enfoque == "artistico":
-
-        return f"""
-{actividad.upper()}
-
-Las actividades artísticas siguen teniendo un papel importante en la infancia.
-
-{fila['razon_practica']} permite acercarse a formas de expresión que continúan formando parte de nuestra cultura.
-
-{fila['valor_cultural']} sigue siendo una forma valiosa de fomentar la creatividad y la participación.
-
-🌐 {WEB}
-📧 {EMAIL}
-📞 {TELEFONO}
-
-{fila['cta']}.
-
-#Ensenadivert
-#{actividad.replace(" ", "")}
-#CulturaInfantil
-"""
-
-    elif enfoque == "cientifico":
-
-        return f"""
-{actividad.upper()}
-
-La ciencia sigue siendo una herramienta fundamental para comprender el mundo que nos rodea.
-
-{fila['razon_practica']} acerca conceptos científicos mediante experiencias prácticas y participativas.
-
-{fila['valor_cultural']} ayuda a mantener viva la curiosidad y el interés por aprender.
-
-🌐 {WEB}
-📧 {EMAIL}
-📞 {TELEFONO}
-
-{fila['cta']}.
-
-#Ensenadivert
-#{actividad.replace(" ", "")}
-#CienciaDivertida
-"""
-
-    elif enfoque == "educativo":
-
-        return f"""
-{actividad.upper()}
-
-Aprender con buenos hábitos sigue siendo una parte importante de la etapa escolar.
-
-{fila['razon_practica']} ayuda a mejorar la organización y las rutinas de aprendizaje.
-
-{fila['valor_cultural']} facilita aprovechar mejor cada etapa educativa.
-
-🌐 {WEB}
-📧 {EMAIL}
-📞 {TELEFONO}
-
-{fila['cta']}.
-
-#Ensenadivert
-#{actividad.replace(" ", "")}
-#EducacionInfantil
-"""
-
-    return ""
-
-
-# =====================================================
-# REELS
-# =====================================================
-
-def generar_reel(fila):
-
-    enfoque = fila["enfoque"]
-    actividad = fila["actividad"]
-
-    if enfoque == "musical":
-        hook = "¿Tu hijo ha probado alguna vez un instrumento musical?"
-
-    elif enfoque == "artistico":
-        hook = "Crear también es una forma de aprender."
-
-    elif enfoque == "cientifico":
-        hook = "Todo descubrimiento empieza con una pregunta."
-
-    elif enfoque == "educativo":
-        hook = "¿Qué hábitos ayudan realmente a aprender mejor?"
-
-    else:
-        hook = "¿Conocías esta actividad?"
-
-    return f"""
-HOOK:
-
-{hook}
-
-ESCENA 1:
-
-Mostrar la actividad {actividad}.
-
-ESCENA 2:
-
-Mostrar a los participantes realizando la actividad.
-
-ESCENA 3:
-
-Mostrar una práctica, proyecto o resultado final.
-
-MENSAJE:
-
-{fila['mensaje_base']}
-
-CTA:
-
-{fila['cta']}
-
-CONTACTO:
-
-🌐 {WEB}
-
-📧 {EMAIL}
-
-📞 {TELEFONO}
-"""
-
-
-# =====================================================
-# INTERACCIÓN
-# =====================================================
-
-def generar_interaccion(fila):
-
-    enfoque = fila["enfoque"]
-
-    if enfoque == "musical":
-
-        return """
-¿Tu hijo ha probado alguna vez un instrumento musical?
-
-✅ Sí
-
-✅ No
-
-✅ Le gustaría hacerlo
-"""
-
-    elif enfoque == "artistico":
-
-        return """
-¿Qué actividad artística te gustaría ver más presente?
-
-✅ Música
-
-✅ Danza
-
-✅ Dibujo
-
-✅ Teatro
-"""
-
-    elif enfoque == "cientifico":
-
-        return """
-¿Qué despierta más curiosidad en los niños?
-
-✅ Ciencia
-
-✅ Tecnología
-
-✅ Naturaleza
-
-✅ Experimentos
-"""
-
-    elif enfoque == "educativo":
-
-        return """
-¿Qué consideras más importante durante la etapa escolar?
-
-✅ Organización
-
-✅ Comprensión
-
-✅ Constancia
-
-✅ Motivación
-"""
-
-    return """
-¿Conocías esta actividad?
-
-✅ Sí
-
-✅ No
-"""
-
-
-# =====================================================
-# CARTEL
-# =====================================================
-
-def generar_cartel(fila):
-
-    return f"""
-ACTIVIDAD:
-
-{fila['actividad']}
-
-MENSAJE:
-
-{fila['mensaje_base']}
-
-{fila['cta']}
-
-CONTACTO:
-
-🌐 {WEB}
-
-📧 {EMAIL}
-
-📞 {TELEFONO}
-"""
-
-
-# =====================================================
-# LECTURA CSV
+# VALIDACIÓN CSV
 # =====================================================
 
 with open(
@@ -316,6 +62,10 @@ with open(
 
     contador = 0
 
+    # =================================================
+    # GENERACIÓN
+    # =================================================
+
     for fila in lector:
 
         actividad = fila["actividad"].strip()
@@ -330,78 +80,274 @@ with open(
 
             raise SystemExit(1)
 
-        nombre_archivo = (
-            f"publicaciones/"
-            f"{actividad.lower().replace(' ', '_')}.txt"
-        )
+        slug = actividad.lower().replace(" ", "_")
 
-        contenido = f"""
-=========================================
-ACTIVIDAD
-=========================================
+        # =================================================
+        # PUBLICACIÓN REDES
+        # =================================================
 
-{actividad}
+        if enfoque == "musical":
 
-=========================================
-ENFOQUE
-=========================================
+            publicacion = f"""
+{actividad.upper()}
 
-{enfoque}
+La música sigue siendo una de las formas más accesibles de acercarse a la cultura.
 
-=========================================
-RAZÓN PRÁCTICA
-=========================================
+{fila['razon_practica']} permite descubrir nuevas formas de escuchar, interpretar y disfrutar la música.
 
-{fila['razon_practica']}
+{fila['valor_cultural']} ayuda a mantener viva una parte importante de nuestro patrimonio cultural.
 
-=========================================
-VALOR CULTURAL
-=========================================
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
 
-{fila['valor_cultural']}
+{fila['cta']}
 
-=========================================
-MENSAJE PRINCIPAL
-=========================================
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#MusicaInfantil
+"""
 
-{fila['mensaje_base']}
+        elif enfoque == "artistico":
 
-=========================================
-PUBLICACIÓN INSTAGRAM / FACEBOOK
-=========================================
+            publicacion = f"""
+{actividad.upper()}
 
-{generar_publicacion(fila)}
+Las actividades artísticas siguen teniendo un papel importante en la infancia.
 
-=========================================
-GUION REEL / TIKTOK
-=========================================
+{fila['razon_practica']} permite acercarse a formas de expresión que continúan formando parte de nuestra cultura.
 
-{generar_reel(fila)}
+{fila['valor_cultural']} sigue siendo una herramienta valiosa para desarrollar creatividad e imaginación.
 
-=========================================
-PREGUNTA DE INTERACCIÓN
-=========================================
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
 
-{generar_interaccion(fila)}
+{fila['cta']}
 
-=========================================
-IDEA PARA CARTEL
-=========================================
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#CulturaInfantil
+"""
 
-{generar_cartel(fila)}
+        elif enfoque == "cientifico":
+
+            publicacion = f"""
+{actividad.upper()}
+
+La ciencia sigue siendo una herramienta fundamental para comprender el mundo que nos rodea.
+
+{fila['razon_practica']} acerca conceptos científicos mediante experiencias prácticas y participativas.
+
+{fila['valor_cultural']} ayuda a mantener viva la curiosidad por aprender.
+
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
+
+{fila['cta']}
+
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#CienciaDivertida
+"""
+
+        else:
+
+            publicacion = f"""
+{actividad.upper()}
+
+Aprender con buenos hábitos sigue siendo una parte importante de la etapa escolar.
+
+{fila['razon_practica']} ayuda a mejorar la organización y las rutinas de aprendizaje.
+
+{fila['valor_cultural']} facilita aprovechar mejor cada etapa educativa.
+
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
+
+{fila['cta']}
+
+#Ensenadivert
+#{actividad.replace(" ", "")}
+#EducacionInfantil
 """
 
         with open(
-            nombre_archivo,
+            f"publicaciones/{slug}.txt",
             "w",
             encoding="utf-8"
         ) as salida:
 
-            salida.write(contenido)
+            salida.write(publicacion)
+
+        # =================================================
+        # GUION REEL
+        # =================================================
+
+        guion = f"""
+TÍTULO:
+
+{actividad}
+
+DURACIÓN:
+
+20-30 segundos
+
+ESCENA 1
+
+Primer plano relacionado con {actividad}
+
+TEXTO:
+
+{fila['mensaje_base']}
+
+ESCENA 2
+
+Participantes realizando la actividad
+
+TEXTO:
+
+{fila['razon_practica']}
+
+ESCENA 3
+
+Momento destacado o resultado
+
+TEXTO:
+
+{fila['valor_cultural']}
+
+CIERRE
+
+🌐 {WEB}
+📧 {EMAIL}
+📞 {TELEFONO}
+"""
+
+        with open(
+            f"guiones/{slug}_reel.txt",
+            "w",
+            encoding="utf-8"
+        ) as salida:
+
+            salida.write(guion)
+
+        # =================================================
+        # STORYBOARD
+        # =================================================
+
+        storyboard = f"""
+STORYBOARD
+
+ACTIVIDAD:
+
+{actividad}
+
+IMAGEN 1
+
+Presentación de la actividad.
+
+IMAGEN 2
+
+Participantes realizando la actividad.
+
+IMAGEN 3
+
+Detalle del aprendizaje o práctica.
+
+IMAGEN 4
+
+Resultado final.
+
+IMAGEN 5
+
+Pantalla final con contacto.
+
+WEB:
+
+{WEB}
+
+TELÉFONO:
+
+{TELEFONO}
+"""
+
+        with open(
+            f"storyboards/{slug}_storyboard.txt",
+            "w",
+            encoding="utf-8"
+        ) as salida:
+
+            salida.write(storyboard)
+
+        # =================================================
+        # PROMPT IMAGEN IA
+        # =================================================
+
+        prompt_imagen = f"""
+Actividad infantil de {actividad},
+entorno educativo,
+niños participando activamente,
+ambiente positivo,
+fotografía realista,
+calidad profesional,
+uso para redes sociales,
+composición vertical,
+colores naturales,
+sin texto en la imagen.
+"""
+
+        with open(
+            f"prompts/{slug}_imagen.txt",
+            "w",
+            encoding="utf-8"
+        ) as salida:
+
+            salida.write(prompt_imagen)
+
+        # =================================================
+        # PROMPT VIDEO IA
+        # =================================================
+
+        prompt_video = f"""
+Vídeo vertical 9:16.
+
+Actividad: {actividad}.
+
+Mostrar participantes realizando la actividad.
+
+Ambiente educativo y cultural.
+
+Planos variados.
+
+Estilo documental positivo.
+
+Duración 20-30 segundos.
+
+Finalizar mostrando:
+
+{WEB}
+
+{TELEFONO}
+"""
+
+        with open(
+            f"prompts/{slug}_video.txt",
+            "w",
+            encoding="utf-8"
+        ) as salida:
+
+            salida.write(prompt_video)
 
         contador += 1
 
 print("")
-print(f"{contador} publicaciones generadas correctamente.")
+print(f"{contador} actividades procesadas.")
 print("")
+print("Publicaciones generadas.")
+print("Guiones generados.")
+print("Storyboards generados.")
+print("Prompts IA generados.")
 print("")
