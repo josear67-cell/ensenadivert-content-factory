@@ -1,6 +1,11 @@
-categoria,titulo
-cocina,Pizza divertida
-cocina,Galletas decoradas
-ciencia,Volcan de bicarbonato
-manualidades,Marco de fotos reciclado
-juegos,Gymkana escolar
+categoria,actividad,edad,beneficio_principal,beneficio_secundario,emocion,mensaje_base,cta
+musica,Guitarra,6-12,concentracion,disciplina,orgullo,Aprender música desarrolla habilidades para toda la vida,Solicita una clase de prueba
+musica,Teclado,6-12,memoria,creatividad,satisfaccion,Cada canción aprendida es una victoria personal,Infórmate sin compromiso
+musica,Violin,6-12,disciplina,constancia,superacion,La perseverancia también se aprende,Reserva plaza
+musica,Ukelele,6-12,confianza,sociabilidad,diversion,Un instrumento fácil para enamorarse de la música,Descubre la actividad
+arte,Arte divertido,3-12,creatividad,expresion,sorpresa,Cada obra cuenta una historia diferente,Ven a conocernos
+danza,Ballet infantil,3-6,coordinacion,autoestima,confianza,Bailar ayuda a crecer con seguridad,Prueba una clase
+danza,Ballet primaria,6-12,disciplina,coordinacion,orgullo,El esfuerzo también puede ser bonito,Conoce el programa
+danza,Baile moderno,6-12,expresion,seguridad,energia,Expresarse con el cuerpo fortalece la personalidad,Solicita información
+ciencia,Ciencia divertida,6-12,curiosidad,razonamiento,asombro,La ciencia empieza con una pregunta,Prueba un taller
+educacion,Apoyo escolar,6-12,autonomia,organizacion,tranquilidad,Aprender a aprender es la mejor herramienta,Consulta horarios
