@@ -21,4 +21,4 @@ jobs:
           python-version: '3.11'
 
       - name: Ejecutar script
-        run: python scripts/generar_posts.py
+        run: python ideas/scripts/generar_posts.py
